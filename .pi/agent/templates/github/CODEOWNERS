@@ -1,0 +1,15 @@
+# Code ownership — routes PRs to the right reviewers
+# Format: path patterns followed by GitHub usernames or teams
+# See https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners
+
+* @<repo-maintainer>
+
+# Core modules
+src/core/ @<owner-core>
+src/api/ @<owner-api>
+docs/adr/ @<owner-docs>
+
+# Infrastructure
+.github/ @<owner-infra>
+flake.nix @<owner-infra>
+mise.toml @<owner-infra>

@@ -46,5 +46,6 @@
   "defaultProjectTrust": "always",
   "doubleEscapeAction": "tree",
   "tuiMode": "fullscreen",
-  "theme": "dark"
+  "theme": "dark",
+  "defaultTools": ["+codemode", "+tool_search"]
 }

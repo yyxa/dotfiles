@@ -1,0 +1,31 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  check:
+    name: ${{ matrix.task }}
+    runs-on: [forgejo]
+    strategy:
+      fail-fast: false
+      matrix:
+        task: [lint, test]
+
+    steps:
+      - name: Install mise
+        uses: jdx/mise-action@v2
+        with:
+          version: 'latest'
+          install-packages: 'true'
+
+      - name: Run lint
+        if: matrix.task == 'lint'
+        run: mise run lint
+
+      - name: Run tests
+        if: matrix.task == 'test'
+        run: mise run test

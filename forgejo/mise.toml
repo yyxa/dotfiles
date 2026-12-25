@@ -1,0 +1,52 @@
+# mise.toml — задачи для локального стека Forgejo + Runner
+# Все команды выполняются в папке с этим файлом
+
+[tools]
+# Здесь можно запинить версии инструментов, если они нужны локально.
+# Например, если вы хотите использовать определённую версию act_runner для отладки:
+# act_runner = "0.2.11"  # (пример, версия может отличаться)
+
+[tasks.up]
+description = "Запустить Forgejo и Runner в фоне"
+run = "docker compose up -d"
+
+[tasks.down]
+description = "Остановить и удалить контейнеры (данные сохраняются в ./data)"
+run = "docker compose down"
+
+[tasks.stop]
+description = "Остановить контейнеры без удаления"
+run = "docker compose stop"
+
+[tasks.logs]
+description = "Смотреть логи всех сервисов"
+run = "docker compose logs -f"
+
+[tasks.logs-runner]
+description = "Смотреть только логи раннера"
+run = "docker compose logs -f runner"
+
+[tasks.ps]
+description = "Показать статус контейнеров"
+run = "docker compose ps"
+
+[tasks.restart]
+description = "Перезапустить весь стек"
+run = "docker compose restart"
+
+[tasks.pull]
+description = "Обновить образы (Forgejo и Runner)"
+run = "docker compose pull"
+
+[tasks.health]
+description = "Проверить, что Forgejo отвечает по HTTP"
+run = "curl -fsS http://localhost:3000/api/healthz && echo 'Forgejo OK' || echo 'Forgejo DOWN'"
+
+[tasks.clean-runner]
+description = "Сбросить состояние раннера (удалить регистрацию). Полезно при смене токена."
+run = "rm -rf ./runner-data && echo 'Runner data removed. Next `up` will re-register.'"
+
+# Задача-агрегатор: поднять стек и показать статус
+[tasks.bootstrap]
+description = "Поднять стек и показать статус"
+depends = ["up", "ps"]

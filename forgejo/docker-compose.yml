@@ -14,7 +14,7 @@ services:
       - FORGEJO__service__REQUIRE_SIGNIN_VIEW=true
       - FORGEJO__mirror__ENABLED=false
       - FORGEJO__repository__DEFAULT_PRIVATE=true
-      - FORGEJO__actions__ENABLED=false
+      - FORGEJO__actions__ENABLED=true
       - FORGEJO__webhook__ALLOWED_HOST_LIST=loopback
       - FORGEJO__mailer__ENABLED=false
       - FORGEJO__picture__DISABLE_GRAVATAR=true
@@ -24,4 +24,22 @@ services:
     ports:
       - "127.0.0.1:3000:3000"
       - "172.17.0.1:3000:3000"
+    restart: unless-stopped
+
+  runner:
+    image: davbfr/forgejo-runner:12
+    container_name: forgejo-runner
+    environment:
+      - FORGEJO_INSTANCE_URL=http://forgejo:3000
+      # - FORGEJO_RUNNER_REGISTRATION_TOKEN=7e30df5ae3c3c7ed00a9845706e7999b75e423da
+      - FORGEJO_RUNNER_NAME=docker-runner-01
+      - config__server__connections__forgejo__url=http://forgejo:3000
+      - config__server__connections__forgejo__uuid=8e6baef8-51d0-4305-afac-c04818c1e542
+      - config__server__connections__forgejo__token=7e30df5ae3c3c7ed00a9845706e7999b75e423da
+      - config__runner__labels=["docker:docker://node:20-bookworm"]
+    volumes:
+      - ./runner-data:/data
+      - /var/run/docker.sock:/var/run/docker.sock
+    depends_on:
+      - forgejo
     restart: unless-stopped
