@@ -1,14 +1,44 @@
 {
   "$schema": "https://pi.dev/schemas/models.schema.json",
   "providers": {
-    "free-llm-api": {
-      "baseUrl": "http://localhost:3001/v1",
+    "shifter-780m": {
+      "baseUrl": "http://127.0.0.1:8000/v1",
       "api": "openai-completions",
-      "discoverModels": true,
-      "name": "FreeLLMAPI",
-      "apiKey": "$FREELLMAPI_KEY",
+      "apiKey": "shifter-local",
+      "authHeader": true,
+      "compat": {
+        "supportsDeveloperRole": false,
+        "supportsReasoningEffort": true,
+        "maxTokensField": "max_tokens"
+      },
       "models": [
-        { "id": "auto", "name": "auto (select by FreeLLMAPI)" }
+        {
+          "id": "qwen4-35b-a3b-shi4",
+          "name": "Qwen4-35B-A3B SHI4 (Radeon 780M, text+vision)",
+          "reasoning": true,
+          "input": ["text", "image"],
+          "contextWindow": 204800,
+          "maxTokens": 16384,
+          "cost": { "input": 0, "output": 0, "cacheRead": 0, "cacheWrite": 0 }
+        },
+        {
+          "id": "qwen4-exl3-4.17bpw",
+          "name": "Qwen4-35B-A3B EXL3 4.17bpw (Radeon 780M, text+vision)",
+          "reasoning": true,
+          "input": ["text", "image"],
+          "contextWindow": 204800,
+          "maxTokens": 16384,
+          "cost": { "input": 0, "output": 0, "cacheRead": 0, "cacheWrite": 0 }
+        },
+        {
+          "id": "inkling-2-mini",
+          "name": "Inkling-2-Mini SHI4 + DSpark (Radeon 780M, text)",
+          "reasoning": true,
+          "input": ["text"],
+          "contextWindow": 204800,
+          "maxTokens": 16384,
+          "cost": { "input": 0, "output": 0, "cacheRead": 0, "cacheWrite": 0 }
+        }
       ]
     }
   }

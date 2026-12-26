@@ -1,9 +1,9 @@
-nix-config
+forgejo
 images
+agent-sandbox
+nix
 .git
 .gitignore
 README.md
 .qlty
 mise.toml
-
-vxwm
